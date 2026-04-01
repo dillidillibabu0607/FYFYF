@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Password Strength Checker</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+        }
+        input {
+            padding: 10px;
+            width: 250px;
+            font-size: 16px;
+        }
+        #strength {
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        #tips {
+            color: gray;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Password Strength Checker</h2>
+
+    <input type="password" id="password" placeholder="Enter password">
+
+    <p id="strength"></p>
+    <p id="tips"></p>
+
+    <script>
+        let passwordInput = document.getElementById("password");
+        let strengthText = document.getElementById("strength");
+        let tipsText = document.getElementById("tips");
+
+        passwordInput.addEventListener("input", function() {
+            let password = passwordInput.value;
+
+            let strength = 0;
+
+            // Conditions
+            if (password.length >= 6) strength++;
+            if (password.match(/[A-Z]/)) strength++;
+            if (password.match(/[0-9]/)) strength++;
+            if (password.match(/[!@#$%^&*]/)) strength++;
+
+            // Check strength
+            if (strength <= 1) {
+                strengthText.textContent = "Weak Password";
+                strengthText.style.color = "red";
+
+                tipsText.textContent = "Use at least 6 characters, include uppercase letters, numbers, and special symbols.";
+            }
+            else if (strength == 2 || strength == 3) {
+                strengthText.textContent = "Medium Password";
+                strengthText.style.color = "orange";
+
+                tipsText.textContent = "Try adding special symbols and more uppercase letters.";
+            }
+            else {
+                strengthText.textContent = "Strong Password";
+                strengthText.style.color = "green";
+
+                tipsText.textContent = "";
+            }
+        });
+    </script>
+
+</body>
+</html>
